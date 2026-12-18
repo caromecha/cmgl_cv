@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carolina M. García López — CV</title>
+  <meta name="description" content="Curriculum vitae of Carolina M. García López — simulation-based inference, computational cosmology and machine learning." />
+  <meta name="author" content="Carolina M. García López" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a4fb0'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='white'%3ECG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Apply a saved theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* ---------- Theme ---------- */
+    /* Dark is the default; the toggle switches to light via data-theme="light" */
+    :root {
+      color-scheme: dark;
+      --bg: #0e1116;
+      --surface: #151a22;
+      --text: #eceef2;
+      --text-2: #c3c8d2;
+      --muted: #969eac;
+      --accent: #9db4ff;
+      --border: #252b36;
+      --bullet: #4a5261;
+      --chip-bg: #151a22;
+      --selection: #2a3a66;
+      --icon-sun: block;
+      --icon-moon: none;
+      /* Outside the CV sheet: starry night in dark, soft dawn in light */
+      --outer: #060912;
+      --sky:
+        radial-gradient(100% 60% at 50% 112%, #18224d 0%, rgba(24, 34, 77, 0) 70%),
+        linear-gradient(180deg, #04060c 0%, #090d1a 100%);
+      --stars-display: block;
+      --sheet-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 24px 60px -24px rgba(0, 0, 0, 0.9);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #fffdfa;
+      --surface: #ffffff;
+      --text: #15171c;
+      --text-2: #3d424d;
+      --muted: #646b78;
+      --accent: #2a4fb0;
+      --border: #e6e5e0;
+      --bullet: #c4c6cc;
+      --chip-bg: #ffffff;
+      --selection: #dbe4fb;
+      --icon-sun: none;
+      --icon-moon: block;
+      --outer: #f7e8d2;
+      --sky:
+        radial-gradient(90% 55% at 50% 110%, #f3cd98 0%, rgba(243, 205, 152, 0) 72%),
+        linear-gradient(180deg, #fcf8ee 0%, #faf0dd 50%, #f5dfc0 100%);
+      --stars-display: none;
+      --sheet-shadow: 0 0 0 1px rgba(130, 100, 60, 0.1), 0 24px 60px -28px rgba(110, 80, 40, 0.3);
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+
+    html { -webkit-text-size-adjust: 100%; background: var(--outer); }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection { background: var(--selection); }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+      transition: text-decoration-color 0.15s ease, color 0.15s ease;
+    }
+    a:hover { text-decoration-color: currentColor; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .icon {
+      width: 1em;
+      height: 1em;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      padding: 0.5rem 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.875rem;
+      z-index: 10;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ---------- Backdrop (decorates only the area outside the sheet) ---------- */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--sky);
+    }
+    .backdrop::before, .backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      display: var(--stars-display);
+    }
+    .backdrop::before {
+      background-image:
+        radial-gradient(circle at 169px 158px, rgba(255,255,255,1) 0 1.3px, transparent 2.6px),
+        radial-gradient(circle at 206px 53px, rgba(255,255,255,1) 0 1.3px, transparent 2.6px),
+        radial-gradient(circle at 41px 552px, rgba(255,255,255,0.85) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 302px 63px, rgba(255,255,255,0.55) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 48px 448px, rgba(255,255,255,0.55) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 127px 96px, rgba(255,255,255,0.55) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 293px 130px, rgba(255,255,255,0.55) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 299px 603px, rgba(255,255,255,0.55) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 117px 51px, rgba(255,255,255,0.85) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 218px 151px, rgba(255,255,255,0.85) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 290px 189px, rgba(255,255,255,0.7) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 194px 103px, rgba(255,255,255,0.55) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 320px 214px, rgba(255,255,255,1) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 164px 480px, rgba(255,255,255,0.85) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 157px 258px, rgba(255,255,255,0.7) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 45px 592px, rgba(255,255,255,1) 0 0.7px, transparent 1.2999999999999998px),
+        radial-gradient(circle at 179px 463px, rgba(255,255,255,0.55) 0 0.7px, transparent 1.2999999999999998px),
+        radial-gradient(circle at 64px 528px, rgba(255,255,255,0.7) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 179px 159px, rgba(255,255,255,1) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 24px 83px, rgba(255,255,255,0.85) 0 0.7px, transparent 1.2999999999999998px),
+        radial-gradient(circle at 359px 362px, rgba(255,255,255,1) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 39px 99px, rgba(255,255,255,1) 0 0.7px, transparent 1.2999999999999998px),
+        radial-gradient(circle at 360px 70px, rgba(255,255,255,0.85) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 335px 595px, rgba(255,255,255,0.85) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 399px 688px, rgba(255,255,255,1) 0 1.3px, transparent 2.6px),
+        radial-gradient(circle at 359px 27px, rgba(255,255,255,1) 0 1.3px, transparent 2.6px),
+        radial-gradient(circle at 476px 367px, rgba(255,255,255,0.55) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 509px 64px, rgba(255,255,255,0.85) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 136px 760px, rgba(255,255,255,1) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 404px 512px, rgba(255,255,255,0.7) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 463px 415px, rgba(255,255,255,0.7) 0 0.7px, transparent 1.2999999999999998px),
+        radial-gradient(circle at 444px 567px, rgba(255,255,255,1) 0 0.7px, transparent 1.2999999999999998px),
+        radial-gradient(circle at 371px 703px, rgba(255,255,255,0.7) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 158px 88px, rgba(255,255,255,0.7) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 241px 678px, rgba(255,255,255,0.55) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 500px 607px, rgba(255,255,255,0.85) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 292px 8px, rgba(255,255,255,1) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 382px 628px, rgba(255,255,255,0.7) 0 0.7px, transparent 1.2999999999999998px),
+        radial-gradient(circle at 59px 471px, rgba(255,255,255,1) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 412px 407px, rgba(255,255,255,1) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 414px 67px, rgba(255,255,255,0.55) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 217px 455px, rgba(255,255,255,0.55) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 352px 619px, rgba(255,255,255,0.55) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 4px 584px, rgba(255,255,255,0.55) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 376px 632px, rgba(255,255,255,0.55) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 216px 632px, rgba(255,255,255,0.7) 0 0.9px, transparent 1.5px);
+      background-size:
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        389px 613px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px,
+        521px 797px;
+    }
+
+    .backdrop::after {
+      background-image:
+        radial-gradient(circle at 133px 181px, rgba(255,255,255,1) 0 1.3px, transparent 2.6px),
+        radial-gradient(circle at 190px 246px, rgba(255,255,255,0.55) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 253px 242px, rgba(255,255,255,1) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 163px 47px, rgba(255,255,255,0.55) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 179px 383px, rgba(255,255,255,1) 0 0.7px, transparent 1.2999999999999998px),
+        radial-gradient(circle at 86px 268px, rgba(255,255,255,0.7) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 274px 374px, rgba(255,255,255,1) 0 1.3px, transparent 2.6px),
+        radial-gradient(circle at 79px 560px, rgba(255,255,255,0.85) 0 0.5px, transparent 1.1px),
+        radial-gradient(circle at 333px 97px, rgba(255,255,255,0.85) 0 0.7px, transparent 1.2999999999999998px),
+        radial-gradient(circle at 89px 368px, rgba(255,255,255,0.85) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 329px 232px, rgba(255,255,255,0.7) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 209px 236px, rgba(255,255,255,1) 0 0.6px, transparent 1.2px);
+      background-size:
+        283px 457px,
+        283px 457px,
+        283px 457px,
+        283px 457px,
+        283px 457px,
+        283px 457px,
+        347px 569px,
+        347px 569px,
+        347px 569px,
+        347px 569px,
+        347px 569px,
+        347px 569px;
+    }
+
+    /* ---------- Sheet ---------- */
+    .page {
+      width: min(64rem, calc(100% - 2.5rem));
+      margin: 2.5rem auto;
+      padding: 2rem 3.25rem 2.25rem;
+      background: var(--bg);
+      border-radius: 1.25rem;
+      box-shadow: var(--sheet-shadow);
+    }
+
+    /* ---------- Header ---------- */
+    .hero { padding: 0 0 3.25rem; }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 2.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+
+    .actions { display: none; gap: 0.5rem; }
+    .js .actions { display: flex; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      height: 2.25rem;
+      padding: 0 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-2);
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { color: var(--text); border-color: var(--muted); }
+    .btn .icon { font-size: 1rem; }
+    .btn-icon { width: 2.25rem; padding: 0; }
+    .icon-sun { display: var(--icon-sun); }
+    .icon-moon { display: var(--icon-moon); }
+
+    .hero h1 {
+      font-family: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+      font-size: clamp(2.1rem, 1.35rem + 3.2vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .contact {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.75rem;
+      margin-top: 1.75rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .contact li, .contact a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .contact a { color: var(--text-2); text-decoration: none; }
+    .contact a:hover { color: var(--accent); }
+    .contact .icon { font-size: 1rem; color: var(--muted); transition: color 0.15s ease; }
+    .contact a:hover .icon { color: var(--accent); }
+
+    /* ---------- Sections ---------- */
+    .section {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      column-gap: 3rem;
+      padding: 2.75rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section > h2 {
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+      padding-top: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- Entries ---------- */
+    .entry + .entry { margin-top: 2.5rem; }
+
+    .entry-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1.5rem;
+    }
+
+    .entry-title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.011em;
+    }
+
+    .entry-date {
+      flex: none;
+      font-size: 0.875rem;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-org {
+      margin-top: 0.15rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .entry-body {
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      color: var(--text-2);
+    }
+    .entry-body p + p { margin-top: 0.6rem; }
+
+    .label {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .entry-body ul { list-style: none; }
+    .entry-body li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+    .entry-body li + li { margin-top: 0.45rem; }
+    .entry-body li::before {
+      content: "";
+      position: absolute;
+      left: 0.1rem;
+      top: 0.68em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--bullet);
+    }
+
+    /* ---------- Skills ---------- */
+    .skills { display: grid; gap: 1.1rem; }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      gap: 0.5rem 1rem;
+      align-items: baseline;
+    }
+
+    .skill-row dt {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; }
+
+    .tag {
+      padding: 0.2rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--chip-bg);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--text-2);
+    }
+
+    /* ---------- Publications ---------- */
+    .pub + .pub { margin-top: 1.75rem; }
+
+    .pub-title {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.011em;
+    }
+
+    .pub-meta {
+      margin-top: 0.2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .pub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.45rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .pub-link .icon { font-size: 0.9rem; transition: transform 0.15s ease; }
+    .pub-link:hover .icon { transform: translate(1px, -1px); }
+
+    /* ---------- Footer ---------- */
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+    footer a { color: inherit; text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    /* ---------- Motion ---------- */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
+      .hero, .section, footer { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+      .section:nth-of-type(1) { animation-delay: 0.06s; }
+      .section:nth-of-type(2) { animation-delay: 0.12s; }
+      .section:nth-of-type(3) { animation-delay: 0.18s; }
+      .section:nth-of-type(4) { animation-delay: 0.24s; }
+      .section:nth-of-type(5) { animation-delay: 0.3s; }
+      footer { animation-delay: 0.36s; }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.2; }
+      }
+      .backdrop::after { animation: twinkle 5s ease-in-out infinite; }
+    }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 900px) {
+      .page { padding-inline: 2rem; }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: calc(100% - 1.25rem);
+        margin: 0.625rem auto;
+        padding: 1.25rem 1.1rem 1.5rem;
+        border-radius: 1rem;
+      }
+      .hero { padding-bottom: 2.5rem; }
+      .hero-top { margin-bottom: 2.25rem; }
+      .contact { flex-direction: column; gap: 0.55rem; }
+
+      .section { display: block; padding: 2.25rem 0; }
+      .section > h2 { position: static; padding-top: 0; margin-bottom: 1.5rem; }
+
+      .entry-head { flex-direction: column; }
+      .entry-date { order: 2; }
+
+      .skill-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      #print-btn { width: 2.25rem; padding: 0; }
+      #print-btn .btn-text { display: none; }
+    }
+
+    /* ---------- Print / Save as PDF ---------- */
+    @media print {
+      /* Tripled selector outranks the theme rules so paper is always light */
+      :root:root:root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --text: #111111;
+        --text-2: #2b2b2b;
+        --muted: #595959;
+        --accent: #1f3d8a;
+        --border: #d9d9d9;
+        --bullet: #9a9a9a;
+        --chip-bg: #ffffff;
+        --outer: #ffffff;
+      }
+
+      @page { margin: 15mm 16mm; }
+
+      html { font-size: 9.5pt; }
+      body { line-height: 1.5; }
+
+      .actions, .skip-link, .backdrop { display: none !important; }
+      .hero, .section, footer { animation: none; }
+
+      .page { width: auto; margin: 0; padding: 0; border-radius: 0; box-shadow: none; background: none; }
+      .hero { padding-bottom: 1.5rem; }
+      .hero-top { margin-bottom: 1rem; min-height: 0; }
+      .hero h1 { font-size: 30pt; }
+      .contact { margin-top: 1rem; }
+
+      .section {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        column-gap: 1.5rem;
+        padding: 1.25rem 0;
+      }
+      .section > h2 { position: static; }
+
+      .entry + .entry { margin-top: 1.25rem; }
+      .entry-body li, .entry-body p, .pub, .skill-row { break-inside: avoid; }
+      .entry-head, .entry-org, .section > h2 { break-after: avoid; }
+      .entry-head { flex-direction: row; }
+      .entry-date { order: 0; }
+
+      a { color: inherit; text-decoration: none; }
+      .pub-link { display: none; }
+      footer { padding-top: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+</svg>
+
+<div class="backdrop" aria-hidden="true"></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-top">
+      <span class="eyebrow">Curriculum Vitae</span>
+      <div class="actions">
+        <button class="btn" id="print-btn" type="button" aria-label="Save as PDF" title="Save as PDF">
+          <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>
+          <span class="btn-text">Save as PDF</span>
+        </button>
+        <button class="btn btn-icon" id="theme-toggle" type="button" aria-label="Switch colour theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <h1>Carolina M. García López</h1>
+
+    <ul class="contact">
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+        London, UK
+      </li>
+      <li>
+        <a href="mailto:garcialopez.carolinam@gmail.com">
+          <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+          garcialopez.carolinam@gmail.com
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/carolina-garc%C3%ACa-l%C3%B2pez/" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+          LinkedIn
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/caromecha" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          GitHub
+        </a>
+      </li>
+    </ul>
+  </header>
+
+  <main id="main">
+
+    <section class="section" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div class="section-body">
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">PhD - Simulation-Based Inference and Model Misspecification in Cosmology and Astrophysics</h3>
+            <span class="entry-date">2026 – present</span>
+          </div>
+          <div class="entry-org">Royal Holloway University of London</div>
+          <div class="entry-body">
+            <p><span class="label">Supervisors:</span> Dr. Alessio Spurio Mancini, Prof. Glen Cowan.</p>
+            <p><span class="label">Modules included:</span> Statistical Data Analysis (G. Cowan)</p>
+            <p><span class="label">Conferences: </span> <a href="https://sbi-galev.github.io/2027/" target="_blank" rel="noopener">SBI-Galev 2027</a> (LOC/SOC)</p>
+          </div>
+        </article>
+
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">MSc Astrophysics</h3>
+            <span class="entry-date">2024 – 2025</span>
+          </div>
+          <div class="entry-org">Queen Mary University of London</div>
+          <div class="entry-body">
+            <p><span class="label">Dissertation:</span> <em>Modelling and Observations of Phosphorus-based Molecules in Protoplanetary Discs</em>.</p>
+            <p><span class="label">Modules included:</span> Advanced Cosmology, Radiative Transfer and Astrochemistry, Stellar Structure and Evolution, Astrophysical Plasmas, Extrasolar Planets and Astrophysical Discs, Deep Learning.</p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">BSc Physics with Astrophysics and Cosmology</h3>
+            <span class="entry-date">2020 – 2024</span>
+          </div>
+          <div class="entry-org">King's College London</div>
+          <div class="entry-body">
+            <p><span class="label">Dissertation:</span> <em>Radio Observations of the Milky Way Rotation Curve with the Neutral Hydrogen Spectral Line</em>.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="experience">
+      <h2 id="experience">Work Experience</h2>
+      <div class="section-body">
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">Impact and Partnerships Associate for Physics</h3>
+            <span class="entry-date">Mar 2026 – September 2026</span>
+          </div>
+          <div class="entry-org">Royal Holloway University of London</div>
+          <div class="entry-body">
+            <ul>
+              <li>Supervised by Dr Alessio Spurio Mancini and Prof Jonathan Paul, for the project “AI-Accelerated Seismic Monitoring for Safe Carbon Storage” through the Impact Acceleration Account by the STFC.</li>
+              <li>Applied simulation-based inference to seismic data from Groningen (provided by Shell) for safe carbon capture and storage (CCS). In collaboration with the industrial partner Shell through Dr Chris Willacy.</li>
+              <li>Attended: <a href="https://ellis.eu/events/the-london-meeting-on-computational-statistics" target="_blank" rel="noopener">The London Meeting on Computational Statistics</a>, <a href="https://sbi-galev.github.io/2026/" target="_blank" rel="noopener">SBI-Galev 2026</a>.</li>
+              <li>LOC/SOC: <a href="https://ai-seismology.github.io/2026/" target="_blank" rel="noopener">AI for Seismology</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">Student Researcher — Computational Cosmology</h3>
+            <span class="entry-date">Jun 2025 – Jan 2026</span>
+          </div>
+          <div class="entry-org">Royal Holloway University of London</div>
+          <div class="entry-body">
+            <ul>
+              <li>Supervised by Dr Alessio Spurio Mancini.</li>
+              <li>Reconstruction of the cosmological matter power spectrum with an agnostic model approach. Application of the fully differentiable Python library JAX and CosmoPower using neural network emulators.</li>
+              <li>Ran Hamiltonian Monte Carlo simulations to obtain the matter power spectrum and angular power spectrum.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">Student Researcher — Astroparticle Physics Laboratory</h3>
+            <span class="entry-date">Jun 2024 – Sep 2024</span>
+          </div>
+          <div class="entry-org">King's College London</div>
+          <div class="entry-body">
+            <ul>
+              <li>Supervised by Dr Teppei Katori.</li>
+              <li>Analysed incoming data from a system composed of a liquid scintillator and two muon detectors with the software CoMPASS.</li>
+              <li>Calculated photomultiplier tube (PMT) gain through experimental values with the software CoMPASS.</li>
+              <li>Performed material and tensile strength tests on different types of Tyvek and presented findings at a UK Hyper-Kamiokande weekly meeting.</li>
+              <li>Created SVH coaxial cable connectors to test them underwater for the Hyper-Kamiokande experiment.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="skills">
+      <h2 id="skills">Skills &amp; Tools</h2>
+      <div class="section-body">
+        <dl class="skills">
+          <div class="skill-row">
+            <dt>Languages</dt>
+            <dd>
+              <ul class="tags">
+                <li class="tag">Python</li>
+                <li class="tag">SQL</li>
+                <li class="tag">LaTeX</li>
+                <li class="tag">Bash</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-row">
+            <dt>ML / Data</dt>
+            <dd>
+              <ul class="tags">
+                <li class="tag">PyTorch</li>
+                <li class="tag">TensorFlow</li>
+                <li class="tag">Keras</li>
+                <li class="tag">Scikit-learn</li>
+                <li class="tag">NumPy</li>
+                <li class="tag">Pandas</li>
+                <li class="tag">Nautilus</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-row">
+            <dt>Visualisation</dt>
+            <dd>
+              <ul class="tags">
+                <li class="tag">Matplotlib</li>
+                <li class="tag">Seaborn</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-row">
+            <dt>Tools</dt>
+            <dd>
+              <ul class="tags">
+                <li class="tag">Jupyter</li>
+                <li class="tag">Linux</li>
+                <li class="tag">VS Code</li>
+                <li class="tag">JAX</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="publications">
+      <h2 id="publications">Publications &amp; Presentations</h2>
+      <div class="section-body">
+
+        <article class="pub">
+          <h3 class="pub-title">SBI for de-risking CCS and Seismic Source inversion: Groningen case study </h3>
+          <div class="pub-meta">Particle Physics and Astronomy Seminar, Royal Holloway University of London, 2025</div>
+          <a class="pub-link" href="https://ai-seismology.github.io/2026/" target="_blank" rel="noopener">
+            View event
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </article>        
+
+        <article class="pub">
+          <h3 class="pub-title">Model-Independent Cosmology in the Era of Precision Data</h3>
+          <div class="pub-meta">Department of Physical Sciences and Engineering, Royal Holloway University of London, 2026</div>
+          <a class="pub-link" href="https://www.royalholloway.ac.uk/research-and-education/departments-and-schools/physics/physics-events/events-archive/2025-10-29-particle-physics-and-astronomy-seminar-model-independent-cosmology-in-the-era-of-precision-data/" target="_blank" rel="noopener">
+            View event
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+
+        <article class="pub">
+          <h3 class="pub-title">Quantum Dots-Based Liquid Scintillator for Radiation Detection</h3>
+          <div class="pub-meta">Poster presentation — NuSec Workshop at the IOP, 2024</div>
+        </article>
+
+      </div>
+    </section>
+
+
+
+    <section class="section" aria-labelledby="outreach">
+      <h2 id="outreach">Outreach</h2>
+      <div class="section-body">
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">Optical Telescope Tour Guide at RHUL</h3>
+          </div>
+          <div class="entry-body">
+            <!-- TODO: check wording; add who the visitors are (schools, open days, public evenings) -->
+            <p>Lead tours of the Department of Physics' optical telescope, introducing visitors to the instrument and to observational astronomy.</p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">Volunteer at Native Scientists</h3>
+            
+          </div>
+
+          
+          <div class="entry-body">
+            <!-- TODO: check wording; add the language and what you ran (e.g. school workshops) -->
+            <p>Spanish-speaking volunteer with <a href="https://www.nativescientists.org/" target="_blank" rel="noopener">Native Scientists</a>, a non-profit that connects migrant pupils with scientists who speak their heritage language.</p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">Popular Science Writer on Medium</h3>
+          </div>
+          <div class="entry-body">
+            <p>Write popular science articles for a general audience.</p>
+            <!--
+            <ul>
+              <li><a href="ARTICLE-URL" target="_blank" rel="noopener">Article title</a></li>
+            </ul>
+            -->
+          </div>
+          <!-- TODO: replace # with your Medium profile URL -->
+          <a class="pub-link" href="https://medium.com/@caro.mercedes.garcia" target="_blank" rel="noopener">
+            Read on Medium
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Last updated: December 2026</span>
+    <a href="mailto:garcialopez.carolinam@gmail.com">garcialopez.carolinam@gmail.com</a>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var toggle = document.getElementById('theme-toggle');
+    var printBtn = document.getElementById('print-btn');
+
+    function currentTheme() {
+      return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    }
+
+    function syncLabel() {
+      var label = currentTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+    }
+
+    toggle.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncLabel();
+    });
+
+    syncLabel();
+
+    printBtn.addEventListener('click', function () { window.print(); });
+  })();
+</script>
+</body>
+</html>
